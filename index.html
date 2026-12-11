@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Live2D 2.5D Studio — 角色选择</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 42% 35%, #261c2a 0%, #100e15 75%);
+    color: #f4eef1; font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+    padding: 24px;
+  }
+  .wrap { max-width: 720px; width: 100%; }
+  h1 { font-size: 22px; color: #f5b8c4; margin-bottom: 6px; }
+  p { font-size: 13px; color: #a698a2; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(224,144,158,0.28);
+    border-radius: 14px; padding: 18px; transition: all 0.18s;
+  }
+  a.card:hover { border-color: #e0909e; background: rgba(224,144,158,0.12); transform: translateY(-2px); }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(212,61,89,0.28); color: #ffd0df; margin-bottom: 10px; }
+  .name { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .desc { font-size: 12px; color: #b7aab4; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>VTuber 2.5D Studio · 角色工作室</h1>
+  <p>Zero-SDK WebGL2 2.5D Rigging, Physics3 &amp; MTAG Studio</p>
+  <div class="grid">
+    <a class="card" href="./dist/silver_crown_rig_preview.html">
+      <div class="tag">新角色 · 45 图层</div>
+      <div class="name">Silver Crown — 暗夜皇室</div>
+      <div class="desc">银白波浪长发、左侧皇冠 (†)、单侧白玫瑰丝带 (†)、红宝石耳坠与珍珠礼服，含完整 WebGL2 Stencil 与 Physics3 物理。</div>
+    </a>
+    <a class="card" href="./dist/pink_demon_rig_preview.html">
+      <div class="tag">经典角色 · 46 图层</div>
+      <div class="name">Pink Demon — 暗夜女仆</div>
+      <div class="desc">粉色波浪长发、独立呆毛与弯曲恶魔角物理、黑色女仆装与银铃颈环，含完整 WebGL2 Stencil 与 Physics3 物理。</div>
+    </a>
+  </div>
+</div>
+</body>
+</html>
