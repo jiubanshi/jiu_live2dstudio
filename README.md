@@ -222,6 +222,10 @@ The site then lives at `https://<username>.github.io/jiu_live2dstudio/`. Note th
 | Slice parts / export PSD | Python 3.8+, `numpy`, `Pillow` |
 | Build the installer | Inno Setup 6 (Windows) |
 
+## Contributing
+
+Contributions are welcome. This repo uses a **branch + pull request** model: `main` only ever receives reviewed PRs, and commit messages follow Conventional Commits. See [CONTRIBUTING.md](CONTRIBUTING.md) for branch naming, commit types, review rules, and the project-specific checks (character layer contracts, `†` non-mirrored parts, regenerating the `dist/` bundles).
+
 ## License
 
 [MIT](LICENSE) © 2026 Pink Demon Live2D Studio Contributors
@@ -429,6 +433,10 @@ iscc setup.iss
 | 打包 HTML | Python 3.8+，仅标准库 |
 | 切图 / 导出 PSD | Python 3.8+、`numpy`、`Pillow` |
 | 编译安装包 | Inno Setup 6（Windows） |
+
+## 贡献
+
+欢迎贡献。本仓库采用**分支 + PR** 模式：`main` 只接受经评审的 PR，提交信息遵循 Conventional Commits。分支命名、提交类型、评审规则以及项目专属检查（角色图层契约、`†` 禁镜像件、重新生成 `dist/` 产物）详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 许可
 
