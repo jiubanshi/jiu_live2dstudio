@@ -1,11 +1,11 @@
 # Live2D 2.5D Studio
 
-> A zero-SDK WebGL2 studio for Live2D-style 2.5D character rigging — two characters, coupled-pendulum physics, multi-layer PSD export, and a voice-driven chibi companion.
+> A zero-SDK WebGL2 studio for Live2D-style 2.5D character rigging — three characters, coupled-pendulum physics, multi-layer PSD export, and a voice-driven chibi companion.
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![WebGL2](https://img.shields.io/badge/renderer-WebGL2-brightgreen.svg)](#architecture)
 [![Zero SDK](https://img.shields.io/badge/Live2D%20SDK-not%20required-success.svg)](#architecture)
-[![Parts](https://img.shields.io/badge/parts-45%20%2F%2046-orange.svg)](#characters)
+[![Parts](https://img.shields.io/badge/parts-45%20%2F%2046%20%2F%2046-orange.svg)](#characters)
 [![Python](https://img.shields.io/badge/python-3.8%2B-3776AB.svg)](#build-pipeline)
 
 **English** | [中文](#中文说明)
@@ -43,7 +43,7 @@ The repo doubles as a **reproducible character production pipeline**: starting f
 
 | Module | Capability |
 | --- | --- |
-| Character switch | Pink Demon ⇄ Silver Crown live switching, plus a two-character duet mode |
+| Character switch | Pink Demon ⇄ Silver Crown ⇄ Blue Rose Cafe live switching, plus a two-character duet mode |
 | Expressions | Happy / Shy / Angry / Tired / Starry, layered over an Idle baseline |
 | Poses | Manual pose, both-hands cheer, right-hand wave, arm swing |
 | Stage | Five backdrops: pink bedroom, wilderness, city, underwater, wasteland |
@@ -57,7 +57,7 @@ The repo doubles as a **reproducible character production pipeline**: starting f
 
 ### Option 1 — open it directly (zero dependencies)
 
-Double-click `dist/pink_demon_rig_preview.html` or `dist/silver_crown_rig_preview.html`. Both files are **fully self-contained** (PNG assets are base64-inlined, zero external requests), work offline, and can be dropped onto any static host as-is.
+Double-click `dist/blue_rose_rig_preview.html`, `dist/pink_demon_rig_preview.html` or `dist/silver_crown_rig_preview.html`. All three files are **fully self-contained** (PNG assets are base64-inlined, zero external requests, all three characters embedded with in-app switching), 9.8 MB each, work offline, and can be dropped onto any static host as-is.
 
 ### Option 2 — one-click launcher
 
@@ -83,8 +83,8 @@ python -m http.server 8765 --bind 127.0.0.1
 ## Repository Structure
 
 ```text
-live2d-studio/
-├── index.html                        # Dual-character launcher page (character cards)
+jiu_live2dstudio/
+├── index.html                        # Three-character launcher page (character cards)
 ├── start_web.bat / start_web.sh      # One-click local server + browser launcher
 ├── setup.iss                         # Inno Setup 6 packaging script
 ├── README.md / LICENSE (MIT) / .gitignore
@@ -93,22 +93,26 @@ live2d-studio/
 │   └── deploy.yml                    # Deploys GitHub Pages on push to main
 ├── character0.md                     # Silver Crown layer contract (45 slots, 2 † non-mirrored parts)
 ├── character_pink_demon.md           # Pink Demon layer contract (46 slots)
+├── character1.md                     # Blue Rose Cafe layer contract (46 slots, 1 † non-mirrored part)
 ├── docs/
 │   ├── character_physic.md           # Master sheet → per-layer generation → auto-slicing
 │   └── webgl2-rig-physics-anime.md   # Engine math, masking, pitfalls and fixes
 ├── scripts/
 │   ├── process_rig.py                # Pink Demon slicing + rig.json generation
 │   ├── process_silver_crown_rig.py   # Silver Crown slicing + rig.json generation
+│   ├── process_blue_rose_rig.py      # Blue Rose Cafe slicing + rig.json generation
 │   ├── build_preview.py              # Inlines engine + assets into standalone HTML (--char all)
 │   └── export_psd.py                 # Hand-rolled PSD writer, 46 layers
 ├── assets/
 │   ├── model/                        # Pink Demon: rig.json + 46 parts + 2 wave arms (48 PNGs)
 │   ├── silver_crown_model/           # Silver Crown: rig.json + 45 parts + 2 wave arms (47 PNGs)
+│   ├── blue_rose_model/              # Blue Rose Cafe: rig.json + 46 parts + 2 wave arms (48 PNGs)
 │   ├── stage_bgs.json                # 5 stage backdrops (base64-inlined)
 │   └── chibi_sprites.json            # 2 chibi sprite sets
 └── dist/
-    ├── pink_demon_rig_preview.html   # 7.3 MB standalone Studio
-    ├── silver_crown_rig_preview.html # 7.3 MB standalone Studio
+    ├── pink_demon_rig_preview.html   # 9.8 MB standalone Studio (all 3 characters embedded)
+    ├── silver_crown_rig_preview.html # 9.8 MB standalone Studio
+    ├── blue_rose_rig_preview.html    # 9.8 MB standalone Studio
     └── pink_demon_rig.psd            # 7.9 MB / 864×1152 / 46 layers
 ```
 
@@ -130,7 +134,7 @@ To change rendering or physics behaviour, edit the template section of `build_pr
 Master sheet (864×1152 transparent PNG)
    │  character*.md defines slots and zIndex contract
    ▼
-process_rig.py / process_silver_crown_rig.py
+process_rig.py / process_silver_crown_rig.py / process_blue_rose_rig.py
    │  slice RGBA parts + emit rig.json (partCount / anchors / parts / waveArms)
    ▼
 assets/model/parts/*.png  +  assets/model/rig.json
@@ -158,6 +162,7 @@ Each part declares `id` / `group` / `zIndex` / `meshCols` / `meshRows` / `bounds
 | --- | --- | --- | --- | --- |
 | Pink Demon (Barmaid of the Night) | 46 | 864×1152 | `ahoge` cowlick, `horn_L/R` curved horns, `neck_bow_bell` silver-bell choker | none (fully symmetric) |
 | Silver Crown (Royalty of the Night) | 45 | 864×1152 | `crown` royal crown, `hair_rose_bow_L` single-side rose, `neck_choker_pendant` ruby pendant | `hair_rose_bow_L`, `crown` |
+| Blue Rose Cafe (Cat Girl Maid) | 46 | 864×1152 | `cat_ear_L/R` cat ears, `cat_tail` white fluffy tail, `hair_bow_L/R` twin ribbons, `neck_choker` velvet choker | `cat_tail` |
 
 **The `†` contract**: parts marked `†` exist on one side only or are inherently asymmetric, and must be explicitly skipped during mirror generation. Centre-line single parts (`back_bow`, `hair_bangs`, `face_base`, `nose`, `mouth_*`, …) must never be duplicated left/right either. Unmarked L/R pairs must be generated in the same batch — generating them separately produces visible mismatches in lighting and line weight.
 
@@ -167,10 +172,11 @@ Each part declares `id` / `group` / `zIndex` / `meshCols` / `meshRows` / `bounds
 # 1) Slice parts + emit rig.json (requires numpy and Pillow)
 python scripts/process_rig.py
 python scripts/process_silver_crown_rig.py
+python scripts/process_blue_rose_rig.py
 
 # 2) Bundle standalone HTML (standard library only, no third-party deps)
 python scripts/build_preview.py --char all
-#    --char pink_demon | silver_crown | all
+#    --char pink_demon | silver_crown | blue_rose | all
 
 # 3) Export the multi-layer PSD (requires numpy and Pillow)
 python scripts/export_psd.py
@@ -208,8 +214,8 @@ The site then lives at `https://<username>.github.io/jiu_live2dstudio/`. Note th
 ## Known Limitations
 
 - **No standalone engine source**: the logic is embedded in the `build_preview.py` template string, so any change requires re-running the bundler. The `src/engine/*.ts` paths in `docs/` are dead links.
-- **Hard-coded paths in the slicing scripts**: `process_rig.py`, `process_silver_crown_rig.py`, and `export_psd.py` read from and write to `artifacts/file_generation/ttl=63d/...`. Reusing them elsewhere means editing those three constants first.
-- **Large artifacts**: each Studio HTML is ~7.3 MB and the PSD is ~7.9 MB, a consequence of base64 inlining and lossless layers. Keep this in mind when cloning.
+- **Hard-coded paths in the slicing scripts**: `process_rig.py`, `process_silver_crown_rig.py`, `process_blue_rose_rig.py`, and `export_psd.py` read from and write to `artifacts/file_generation/ttl=63d/...` (the Blue Rose script uses `user_uploaded_files/ttl=63d/...` instead). Reusing them elsewhere means editing those constants first.
+- **Large artifacts**: each Studio HTML is ~9.8 MB and the PSD is ~7.9 MB, a consequence of base64 inlining and lossless layers. Keep this in mind when cloning.
 - **Hand-rolled PSD**: `export_psd.py` assembles the PSD with `struct` directly. It reads correctly in mainstream tools but carries no smart objects or nested layer groups.
 - **Camera permission required**: face tracking needs an `https://` or `127.0.0.1` context and explicit user consent on first use.
 
@@ -230,7 +236,7 @@ The site then lives at `https://<username>.github.io/jiu_live2dstudio/`. Note th
 
 # 中文说明
 
-> 零 SDK 依赖的 WebGL2 Live2D 2.5D 角色绑定工作室 —— 双角色、耦合摆链物理、多图层 PSD 导出、语音驱动 Q 版小人。
+> 零 SDK 依赖的 WebGL2 Live2D 2.5D 角色绑定工作室 —— 三角色、耦合摆链物理、多图层 PSD 导出、语音驱动 Q 版小人。
 
 ## 这是什么
 
@@ -263,7 +269,7 @@ The site then lives at `https://<username>.github.io/jiu_live2dstudio/`. Note th
 
 | 模块 | 能力 |
 | --- | --- |
-| 角色选择 | Pink Demon ⇄ Silver Crown 实时切换，双人模式同台 |
+| 角色选择 | Pink Demon ⇄ Silver Crown ⇄ Blue Rose Cafe 实时切换，双人模式同台 |
 | 表情 | 开心 / 害羞 / 生气 / 疲惫 / 星芒惊喜，叠加 Idle 待机 |
 | 姿态 | 手动姿态、双手欢呼、右手挥手、手臂挥动 |
 | 舞台 | 粉色卧室 / 旷野 / 城市 / 海底世界 / 末日废土 五套背景 |
@@ -275,7 +281,7 @@ The site then lives at `https://<username>.github.io/jiu_live2dstudio/`. Note th
 
 ## 快速开始
 
-**方式一：直接打开（零依赖）** —— 双击 `dist/pink_demon_rig_preview.html` 或 `dist/silver_crown_rig_preview.html`。两个文件完全自包含（PNG 以 base64 内联，无外部请求），离线可用，也可直接拖进任意静态托管。
+**方式一：直接打开（零依赖）** —— 双击 `dist/blue_rose_rig_preview.html`、`dist/pink_demon_rig_preview.html` 或 `dist/silver_crown_rig_preview.html`。三个文件完全自包含（PNG 以 base64 内联，无外部请求，三个角色全部内嵌、可应用内切换），各约 9.8 MB，离线可用，也可直接拖进任意静态托管。
 
 **方式二：一键启动器** —— Windows 运行 `start_web.bat`，macOS/Linux 运行 `./start_web.sh`。脚本会在 `127.0.0.1:8765` 起静态服务器并打开 `index.html` 角色选择页；若未安装 Python，`start_web.bat` 会自动降级为直接打开本地文件。
 
@@ -291,8 +297,8 @@ python -m http.server 8765 --bind 127.0.0.1
 ## 目录结构
 
 ```text
-live2d-studio/
-├── index.html                        # 双角色启动页（角色选择卡片）
+jiu_live2dstudio/
+├── index.html                        # 三角色启动页（角色选择卡片）
 ├── start_web.bat / start_web.sh      # 一键本地服务器 + 打开浏览器
 ├── setup.iss                         # Inno Setup 6 打包脚本
 ├── README.md / LICENSE (MIT) / .gitignore
@@ -301,22 +307,26 @@ live2d-studio/
 │   └── deploy.yml                    # 推送到 main 时部署 GitHub Pages
 ├── character0.md                     # Silver Crown 图层契约（45 槽位，2 个 † 禁镜像件）
 ├── character_pink_demon.md           # Pink Demon 图层契约（46 槽位）
+├── character1.md                     # Blue Rose Cafe 图层契约（46 槽位，1 个 † 禁镜像件）
 ├── docs/
 │   ├── character_physic.md           # 母版图 → 逐层生成 → 自动拆层 生产流程
 │   └── webgl2-rig-physics-anime.md   # 引擎数学、遮罩、踩坑与修复记录
 ├── scripts/
 │   ├── process_rig.py                # Pink Demon 切图 + rig.json 生成
 │   ├── process_silver_crown_rig.py   # Silver Crown 切图 + rig.json 生成
+│   ├── process_blue_rose_rig.py      # Blue Rose Cafe 切图 + rig.json 生成
 │   ├── build_preview.py              # 内嵌引擎 + 资产打包成独立 HTML（--char all）
 │   └── export_psd.py                 # 手写 PSD 结构，导出 46 图层
 ├── assets/
 │   ├── model/                        # Pink Demon：rig.json + 46 部件 + 2 挥手臂（48 PNG）
 │   ├── silver_crown_model/           # Silver Crown：rig.json + 45 部件 + 2 挥手臂（47 PNG）
+│   ├── blue_rose_model/              # Blue Rose Cafe：rig.json + 46 部件 + 2 挥手臂（48 PNG）
 │   ├── stage_bgs.json                # 5 套舞台背景（base64 内嵌）
 │   └── chibi_sprites.json            # 2 套 Q 版小人精灵
 └── dist/
-    ├── pink_demon_rig_preview.html   # 7.3 MB 独立 Studio
-    ├── silver_crown_rig_preview.html # 7.3 MB 独立 Studio
+    ├── pink_demon_rig_preview.html   # 9.8 MB 独立 Studio（内嵌全部 3 个角色）
+    ├── silver_crown_rig_preview.html # 9.8 MB 独立 Studio
+    ├── blue_rose_rig_preview.html    # 9.8 MB 独立 Studio
     └── pink_demon_rig.psd            # 7.9 MB / 864×1152 / 46 图层
 ```
 
@@ -338,7 +348,7 @@ live2d-studio/
 母版图 (864×1152 透明 PNG)
    │  character*.md 定义槽位与 zIndex 契约
    ▼
-process_rig.py / process_silver_crown_rig.py
+process_rig.py / process_silver_crown_rig.py / process_blue_rose_rig.py
    │  切分 RGBA 部件 + 生成 rig.json（partCount / anchors / parts / waveArms）
    ▼
 assets/model/parts/*.png  +  assets/model/rig.json
@@ -366,6 +376,7 @@ dist/*_preview.html（单文件，离线可跑）
 | --- | --- | --- | --- | --- |
 | Pink Demon（暗夜女仆） | 46 | 864×1152 | `ahoge` 呆毛、`horn_L/R` 弯曲恶魔角、`neck_bow_bell` 银铃颈环 | 无（双侧对称） |
 | Silver Crown（暗夜皇室） | 45 | 864×1152 | `crown` 皇家皇冠、`hair_rose_bow_L` 单侧白玫瑰、`neck_choker_pendant` 红宝石吊坠 | `hair_rose_bow_L`、`crown` |
+| Blue Rose Cafe（蓝玫瑰猫耳女仆） | 46 | 864×1152 | `cat_ear_L/R` 猫耳、`cat_tail` 白色毛绒猫尾、`hair_bow_L/R` 双侧蝴蝶结、`neck_choker` 丝绒颈环 | `cat_tail` |
 
 **`†` 契约**：标 `†` 的部件只存在于单侧或本身非对称，镜像生成时必须显式跳过；中轴单件（`back_bow`、`hair_bangs`、`face_base`、`nose`、`mouth_*` 等）同样不得复制成左右两份。未标 `†` 的 L/R 对必须同批生成，否则光照与线宽会出现肉眼可见的不一致。
 
@@ -375,10 +386,11 @@ dist/*_preview.html（单文件，离线可跑）
 # 1) 切图 + 生成 rig.json（需要 numpy 与 Pillow）
 python scripts/process_rig.py
 python scripts/process_silver_crown_rig.py
+python scripts/process_blue_rose_rig.py
 
 # 2) 打包独立 HTML（仅标准库，无需第三方依赖）
 python scripts/build_preview.py --char all
-#    --char pink_demon | silver_crown | all
+#    --char pink_demon | silver_crown | blue_rose | all
 
 # 3) 导出多图层 PSD（需要 numpy 与 Pillow）
 python scripts/export_psd.py
@@ -416,8 +428,8 @@ iscc setup.iss
 ## 已知限制
 
 - **引擎无独立源文件**：逻辑内嵌在 `build_preview.py` 的模板字符串中，改动需重新运行打包脚本；`docs/` 中的 `src/engine/*.ts` 路径已失效。
-- **切图脚本路径写死**：`process_rig.py`、`process_silver_crown_rig.py`、`export_psd.py` 的输入输出指向 `artifacts/file_generation/ttl=63d/...`，在别处复用需先改这三处常量。
-- **产物偏大**：两个 Studio HTML 各约 7.3 MB，PSD 约 7.9 MB，均由 base64 内联与无损图层导致；克隆时请留意仓库体积。
+- **切图脚本路径写死**：`process_rig.py`、`process_silver_crown_rig.py`、`process_blue_rose_rig.py`、`export_psd.py` 的输入输出指向 `artifacts/file_generation/ttl=63d/...`（Blue Rose 脚本用的是 `user_uploaded_files/ttl=63d/...`），在别处复用需先改这些常量。
+- **产物偏大**：两个 Studio HTML 各约 9.8 MB，PSD 约 7.9 MB，均由 base64 内联与无损图层导致；克隆时请留意仓库体积。
 - **PSD 为手写结构**：`export_psd.py` 用 `struct` 直接拼 PSD，兼容主流读取器，但不包含智能对象、图层组嵌套等高级特性。
 - **面捕依赖浏览器权限**：需 `https://` 或 `127.0.0.1` 上下文，且首次使用需授权摄像头。
 

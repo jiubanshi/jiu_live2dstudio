@@ -4,7 +4,7 @@ import os
 
 import argparse
 parser = argparse.ArgumentParser()
-parser.add_argument("--char", choices=["pink_demon", "silver_crown", "all"], default="all")
+parser.add_argument("--char", choices=["pink_demon", "silver_crown", "blue_rose", "all"], default="all")
 args, _ = parser.parse_known_args()
 
 CHAR_CONFIGS = {
@@ -21,6 +21,13 @@ CHAR_CONFIGS = {
         "title": "Silver Crown — VTuber 2.5D Studio",
         "card_title": "Silver Crown — 暗夜皇室",
         "card_desc": "45 图层 · 皇家皇冠 &amp; 单侧玫瑰发饰 (†禁镜像) · WebGL2 Stencil",
+    },
+    "blue_rose": {
+        "model_dir": "assets/blue_rose_model",
+        "out_html": "dist/blue_rose_rig_preview.html",
+        "title": "Blue Rose Cafe — VTuber 2.5D Studio",
+        "card_title": "Blue Rose Cafe — 蓝玫瑰猫耳女仆",
+        "card_desc": "46 图层 · 灵动猫耳 &amp; 猫尾物理 (†禁镜像) · WebGL2 Stencil",
     },
 }
 
@@ -43,6 +50,7 @@ def load_rig_bundle(model_dir):
 all_rigs = {
     "silver_crown": load_rig_bundle("assets/silver_crown_model"),
     "pink_demon": load_rig_bundle("assets/model"),
+    "blue_rose": load_rig_bundle("assets/blue_rose_model"),
 }
 char_rigs_json_str = json.dumps(all_rigs, separators=(",", ":"))
 
@@ -336,7 +344,7 @@ for char_key in targets:
         </div>
         <div class="top-actions">
           <button class="top-btn" id="btnCharSelect" data-i18n="charSelect">角色选择</button>
-          <button class="top-btn" id="btnChibiStudio" data-i18n="chibiBtn">后台小人</button>
+          <button class="top-btn" id="btnChibiStudio" data-i18n="chibiBtn">后台小人（施工中）</button>
           <button class="top-btn" id="btnSnapshot" data-i18n="snapshot">快照</button>
           <button class="top-btn" id="btnStage" data-i18n="stage">角色舞台</button>
           <button class="top-btn" id="btnDuo" data-i18n="duoMode">双人模式</button>
@@ -461,7 +469,7 @@ for char_key in targets:
       <input type="range" id="slBodyZ" min="-10" max="10" step="0.5" value="0" /><span id="valBodyZ">0.0°</span>
       <input type="range" id="slEyeOpen" min="0" max="1.1" step="0.02" value="1" /><span id="valEyeOpen">1.00</span>
       <input type="range" id="slEyeSmile" min="0" max="1" step="0.02" value="0" /><span id="valEyeSmile">0.00</span>
-      <input type="range" id="slMouthOpen" min="0" max="1" step="0.02" value="0" /><span id="valMouthOpen">0.00</span>
+      <input type="range" id="slMouthOpen" min="0" max="1" step="0.02" value="0.36" /><span id="valMouthOpen">0.00</span>
       <input type="range" id="slMouthForm" min="-1" max="1" step="0.02" value="0.2" /><span id="valMouthForm">0.20</span>
       <input type="range" id="slCheek" min="0" max="1" step="0.02" value="0" /><span id="valCheek">0.00</span>
       <input type="range" id="slPhys" min="0" max="2.5" step="0.05" value="1.25" /><span id="valPhys">1.25</span>
@@ -492,6 +500,10 @@ for char_key in targets:
             <div style="font-weight:700;color:var(--pink-bright);">Pink Demon</div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px;">46 图层 · 暗夜女仆 · 呆毛 &amp; 恶魔角</div>
           </button>
+          <button class="btn" data-char="blue_rose" style="text-align:left;padding:12px;">
+            <div style="font-weight:700;color:var(--pink-bright);">Blue Rose Cafe</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">46 图层 · 蓝玫瑰猫耳女仆 · 猫耳 &amp; 猫尾物理</div>
+          </button>
         </div>
       </div>
     </div>
@@ -521,7 +533,7 @@ for char_key in targets:
     <div class="modal-backdrop" id="chibiModal">
       <div class="modal" style="width:680px;max-width:95vw;max-height:90vh;overflow-y:auto;">
         <div class="modal-head">
-          <span data-i18n="chibiTitle">后台小人 — 说话小人生成器 (MTAG)</span>
+          <span data-i18n="chibiTitle">后台小人（施工中） — 说话小人生成器 (MTAG)</span>
           <button class="top-btn" id="btnCloseChibiModal">✕</button>
         </div>
         <div style="display:grid;grid-template-columns:250px 1fr;gap:12px;">
@@ -534,7 +546,7 @@ for char_key in targets:
                 <button class="btn" data-chibi="silver">Silver Crown Q版</button>
               </div>
               <div class="expr-grid" style="margin-bottom:6px;">
-                <button class="btn" id="btnToggleChibiDock" data-i18n="dockChibi" style="border-color:var(--pink);">启用后台小人</button>
+                <button class="btn" id="btnToggleChibiDock" data-i18n="dockChibi" style="border-color:var(--pink);">启用后台小人（施工中）</button>
                 <button class="btn" id="btnChibiBlink">眨眼</button>
               </div>
 
@@ -621,7 +633,7 @@ for char_key in targets:
     const I18N = {{
       zh: {{
         charSelect: '角色选择', snapshot: '快照', stage: '角色舞台', duoMode: '双人模式',
-        langSwitch: '切换语言', hideMenu: '隐藏菜单', showMenu: '显示菜单', themeSwitch: '切换主题', chibiBtn: '后台小人', chibiTitle: '后台小人 — 说话小人生成器 (MTAG)', dockChibi: '启用后台小人', chibiChatTitle: '小人对话 (语音驱动)', chibiSend: '发送', chibiModelTitle: '对话模型接口 (API / 本地模型)',
+        langSwitch: '切换语言', hideMenu: '隐藏菜单', showMenu: '显示菜单', themeSwitch: '切换主题', chibiBtn: '后台小人（施工中）', chibiTitle: '后台小人（施工中） — 说话小人生成器 (MTAG)', dockChibi: '启用后台小人（施工中）', chibiChatTitle: '小人对话 (语音驱动)', chibiSend: '发送', chibiModelTitle: '对话模型接口 (API / 本地模型)',
         modeTrack: '鼠标追踪', modeIdle: '自动待机', modeManual: '手动姿态',
         secExpr: '表情切换', exprHappy: '开心', exprShy: '害羞', exprAngry: '生气', exprTired: '疲惫', exprStarry: '星芒惊喜',
         secWave: '手臂挥动', waveR: '右手挥手', waveBoth: '双手欢呼',
@@ -736,10 +748,19 @@ for char_key in targets:
         {{ length: 0.95, reaction: 1.75, damping: 2.3, stiffness: 34, scale: 26 }},
         {{ length: 1.15, reaction: 2.0, damping: 2.1, stiffness: 28, scale: 32 }},
       ]),
-      hairSide: new MultiPendulumChain([
-        {{ length: 0.95, reaction: 1.35, damping: 3.1, stiffness: 40, scale: 18 }},
-        {{ length: 1.15, reaction: 1.55, damping: 2.8, stiffness: 32, scale: 26 }},
-        {{ length: 1.35, reaction: 1.75, damping: 2.6, stiffness: 26, scale: 32 }},
+      hairSideR: new MultiPendulumChain([
+        {{ length: 0.95, reaction: 1.35, damping: 3.2, stiffness: 42, scale: 17 }},
+        {{ length: 1.15, reaction: 1.55, damping: 2.9, stiffness: 34, scale: 24 }},
+        {{ length: 1.35, reaction: 1.75, damping: 2.7, stiffness: 27, scale: 30 }},
+      ]),
+      hairSideL: new MultiPendulumChain([
+        {{ length: 0.98, reaction: 1.32, damping: 3.3, stiffness: 40, scale: 17 }},
+        {{ length: 1.18, reaction: 1.52, damping: 3.0, stiffness: 32, scale: 24 }},
+        {{ length: 1.38, reaction: 1.72, damping: 2.8, stiffness: 26, scale: 30 }},
+      ]),
+      catTail: new MultiPendulumChain([
+        {{ length: 0.90, reaction: 1.30, damping: 3.0, stiffness: 32, scale: 16 }},
+        {{ length: 1.25, reaction: 1.65, damping: 2.6, stiffness: 22, scale: 24 }},
       ]),
       hairBack: new MultiPendulumChain([
         {{ length: 1.05, reaction: 1.25, damping: 3.2, stiffness: 36, scale: 18 }},
@@ -774,7 +795,7 @@ for char_key in targets:
       AngleX: 0, AngleY: 0, AngleZ: 0, BodyAngleZ: 0,
       GazeX: 0, GazeY: 0,
       EyeOpen: 1, EyeSmile: 0.2,
-      MouthOpen: 0, MouthForm: 0.5,
+      MouthOpen: 0.36, MouthForm: 0.65,
       CheekPuff: 0, StarryEyes: 0,
       PhysStrength: 1.25,
       transBrows: true, transLashes: true, bangShadow: true,
@@ -795,7 +816,7 @@ for char_key in targets:
     }};
 
     const EXPR_PRESETS = {{
-      happy:  {{ EyeOpen: 1.0,  EyeSmile: 0.35, MouthOpen: 0.12, MouthForm: 0.65, CheekPuff: 0.08, StarryEyes: 0 }},
+      happy:  {{ EyeOpen: 1.0,  EyeSmile: 0.35, MouthOpen: 0.36, MouthForm: 0.65, CheekPuff: 0.06, StarryEyes: 0 }},
       shy:    {{ EyeOpen: 0.82, EyeSmile: 0.45, MouthOpen: 0.05, MouthForm: 0.35, CheekPuff: 0.72, StarryEyes: 0 }},
       angry:  {{ EyeOpen: 0.78, EyeSmile: 0.0,  MouthOpen: 0.25, MouthForm: -0.75, CheekPuff: 0.15, StarryEyes: 0 }},
       tired:  {{ EyeOpen: 0.38, EyeSmile: 0.08, MouthOpen: 0.15, MouthForm: -0.45, CheekPuff: 0.1,  StarryEyes: 0 }},
@@ -988,7 +1009,15 @@ for char_key in targets:
       document.querySelectorAll('[data-char]').forEach(b => {{
         b.classList.toggle('active', b.getAttribute('data-char') === cid);
       }});
-      document.title = cid === 'silver_crown' ? 'Silver Crown — VTuber 2.5D Studio' : 'Pink Demon — VTuber 2.5D Studio';
+      const CHAR_TITLES = {{
+        silver_crown: ['Silver Crown — VTuber 2.5D Studio', 'Silver Crown — 暗夜皇室'],
+        pink_demon: ['Pink Demon — VTuber 2.5D Studio', 'Pink Demon — 暗夜女仆'],
+        blue_rose: ['Blue Rose Cafe — VTuber 2.5D Studio', 'Blue Rose Cafe — 蓝玫瑰猫耳女仆'],
+      }};
+      const [docTitle, cardTitle] = CHAR_TITLES[cid] || CHAR_TITLES.pink_demon;
+      document.title = docTitle;
+      const bt = document.getElementById('brandTitle');
+      if (bt) bt.textContent = cardTitle;
     }}
     switchCharacter(currentCharId);
 
@@ -1016,8 +1045,8 @@ for char_key in targets:
       const ox = x - ANCHOR_NECK[0], oy = y - ANCHOR_NECK[1];
       const ca = Math.cos(rollRad), sa = Math.sin(rollRad);
       return [
-        ANCHOR_NECK[0] + ox * ca - oy * sa + Math.sin(yawRad) * 8 * blend,
-        ANCHOR_NECK[1] + ox * sa + oy * ca - Math.sin(pitchRad) * 6 * blend,
+        ANCHOR_NECK[0] + ox * ca - oy * sa + Math.sin(yawRad) * 14 * blend,
+        ANCHOR_NECK[1] + ox * sa + oy * ca - Math.sin(pitchRad) * 9 * blend,
       ];
     }}
 
@@ -1026,8 +1055,8 @@ for char_key in targets:
       const pitchRad = (state.AngleY * Math.PI) / 180;
       const rollRad = (state.AngleZ * Math.PI) / 180;
       let dx = x - ANCHOR_HEAD[0], dy = y - ANCHOR_HEAD[1];
-      dx = dx * (0.9 + 0.1 * Math.cos(yawRad * 0.65)) + Math.sin(yawRad) * 24 * parallaxX;
-      dy = dy * (0.94 + 0.06 * Math.cos(pitchRad)) - Math.sin(pitchRad) * 20 * parallaxY;
+      dx = dx * (0.92 + 0.08 * Math.cos(yawRad * 0.65)) + Math.sin(yawRad) * 18 * parallaxX;
+      dy = dy * (0.95 + 0.05 * Math.cos(pitchRad)) - Math.sin(pitchRad) * 15 * parallaxY;
       const ca = Math.cos(rollRad), sa = Math.sin(rollRad);
       return [liveHeadPivot[0] + dx * ca - dy * sa, liveHeadPivot[1] + dx * sa + dy * ca];
     }}
@@ -1047,9 +1076,11 @@ for char_key in targets:
       const waveEnergy = state.waveMode !== 'none' ? Math.sin(t * 5.1) * 0.45 : 0;
       const bodyDrive = -state.BodyAngleZ * 0.55 - accX * 0.55 + wind + waveEnergy * 0.5;
 
-      physics.hairFront.step(dt, -state.AngleZ * 0.95 - accX * 1.35 - accY * 0.45 + wind * 1.85 + waveEnergy * 0.65);
-      physics.hairSide.step(dt, -state.AngleZ * 0.85 - accX * 1.05 + wind * 1.45 + waveEnergy * 0.4);
-      physics.hairBack.step(dt, bodyDrive * 1.25 - accX * 0.7 + wind * 1.35);
+      physics.hairFront.step(dt, -state.AngleZ * 0.90 - accX * 1.25 - accY * 0.40 + wind * 1.10 + waveEnergy * 0.55);
+      physics.hairSideR.step(dt, -state.AngleZ * 0.85 - accX * 1.05 + wind * 1.00 + waveEnergy * 0.35);
+      physics.hairSideL.step(dt, -state.AngleZ * 0.85 - accX * 1.05 + wind * 0.92 - waveEnergy * 0.30);
+      physics.hairBack.step(dt, bodyDrive * 1.15 - accX * 0.65 + wind * 0.85);
+      physics.catTail.step(dt, bodyDrive * 1.10 + Math.sin(t * 1.8) * 0.35);
       physics.ahoge.step(dt, -state.AngleZ * 1.05 - accX * 1.45 - accY * 0.75 + wind * 2.2 + waveEnergy * 0.9);
       physics.hornEar.step(dt, -accX * 0.35);
       physics.eyeJellyX.step(dt, gAccX + accX * 0.35);
@@ -1063,8 +1094,8 @@ for char_key in targets:
       const liveHeadPivot = applyNeckDeform(evalBodyPoint(ANCHOR_HEAD[0], ANCHOR_HEAD[1], breath));
       const cpCheek = Array.from({{ length: 16 }}, (_, idx) => {{
         const i = idx % 4, j = Math.floor(idx / 4);
-        const bulge = (j === 2 && (i === 0 || i === 3)) ? (i === 0 ? -1 : 1) * state.CheekPuff * 6.5 : 0;
-        return [bulge, (j === 2 && (i === 1 || i === 2)) ? state.CheekPuff * 2.5 : 0];
+        const bulge = (j === 2 && (i === 0 || i === 3)) ? (i === 0 ? -1 : 1) * state.CheekPuff * 4.5 : 0;
+        return [bulge, (j === 2 && (i === 1 || i === 2)) ? state.CheekPuff * 1.4 : 0];
       }});
 
       for (const p of gpuParts) {{
@@ -1084,12 +1115,12 @@ for char_key in targets:
               else {{ x = bp[0]; y = bp[1]; }}
             }} else if (p.id === 'neck_shadow') {{
               const np = applyNeckDeform(evalBodyPoint(x0, y0, breath));
-              x = np[0] + state.AngleX * 0.35; y = np[1] + state.AngleY * 0.25;
+              x = np[0] + state.AngleX * 0.16; y = np[1] + Math.max(0, state.AngleY) * 0.10;
             }} else if (p.id === 'bodice') {{
               const bp = evalBodyPoint(x0, y0, breath);
               x = bp[0] + state.AngleX * 0.18 * (1 - v);
               y = bp[1] - breath * 1.4 * Math.sin(v * Math.PI);
-            }} else if (p.id === 'neck_bow_bell' || p.id === 'neck_choker_pendant') {{
+            }} else if (p.id === 'neck_bow_bell' || p.id === 'neck_choker_pendant' || p.id === 'neck_choker') {{
               const bp = evalBodyPoint(x0, y0, breath);
               x = bp[0] + state.AngleX * 0.25 + physics.ribbon.linkOffset(0) * 0.35 * v * ps;
               y = bp[1] + state.AngleY * 0.15;
@@ -1112,8 +1143,9 @@ for char_key in targets:
                 y = (pivY + rx * sa + ry * ca) + (shPt[1] - shY);
               }} else {{
                 const baseDeg = isR ? state.ArmR : -state.ArmL;
-                const physLag = (isR ? physics.armR.offset : physics.armL.offset) * 0.012 * v * ps;
-                const ang = (baseDeg * Math.PI / 180) * (0.25 + 0.75 * v) + state.BodyAngleZ * 0.012 * v + physLag;
+                const shBlend = Math.min(1.0, v / 0.14);
+                const elbowFollow = Math.max(0, v - 0.45) * 0.008 * (isR ? physics.armR.offset : physics.armL.offset) * ps;
+                const ang = (baseDeg * Math.PI / 180) * shBlend + state.BodyAngleZ * 0.012 * shBlend + elbowFollow;
                 const rx = ax0 - shX, ry = ay0 - shY;
                 const ca = Math.cos(ang), sa = Math.sin(ang);
                 x = shPt[0] + rx * ca - ry * sa;
@@ -1125,53 +1157,99 @@ for char_key in targets:
               y = bp[1];
             }} else if (p.id === 'back_bow') {{
               const bp = evalBodyPoint(x0, y0, breath);
-              x = bp[0] + physics.ribbon.linkOffset(v < 0.4 ? 0 : 1) * v * ps; y = bp[1];
+              const wingW = Math.max(0, (v - 0.12) / 0.88);
+              x = bp[0] + physics.ribbon.linkOffset(v < 0.45 ? 0 : 1) * wingW * ps; y = bp[1];
+            }} else if (p.id === 'cat_tail') {{
+              const bp = evalBodyPoint(x0, y0, breath);
+              const rootDist = Math.max(0, Math.min(1, (0.85 - u) * 0.65 + (v - 0.1) * 0.85));
+              const tipW = rootDist * rootDist;
+              const sway = physics.catTail.linkOffset(rootDist < 0.48 ? 0 : 1) * tipW * ps + Math.sin(t * 2.1) * 3.2 * tipW * ps;
+              x = bp[0] + sway;
+              y = bp[1] + Math.cos(t * 2.1) * 1.4 * tipW * ps;
             }} else if (p.id === 'back_hair') {{
-              const hp = applyHeadTransform(x0, y0, liveHeadPivot, 0.55);
-              const sWave = Math.sin(v * Math.PI * 2.0 - t * 2.6) * 7.5 * v * ps;
+              const bhPar = 0.90 - 0.35 * Math.min(1, v / 0.45);
+              const hp = applyHeadTransform(x0, y0, liveHeadPivot, bhPar);
+              const rootLock = Math.max(0, (v - 0.10) / 0.90);
+              const sWave = Math.sin(v * Math.PI * 1.8 - t * 2.0) * 2.4 * rootLock * rootLock * ps;
               const linkIdx = v < 0.35 ? 0 : (v < 0.7 ? 1 : 2);
-              x = hp[0] + physics.hairBack.linkOffset(linkIdx) * v * ps + sWave;
-              y = hp[1] + Math.cos(t * 2.2 + v * 2.4) * 2.4 * v * ps;
+              x = hp[0] + physics.hairBack.linkOffset(linkIdx) * rootLock * ps + sWave;
+              y = hp[1] + Math.cos(t * 1.9 + v * 2.2) * 1.2 * rootLock * ps;
             }} else if (p.id === 'hair_side_R' || p.id === 'hair_side_L') {{
-              const hp = applyHeadTransform(x0, y0, liveHeadPivot, 1.08);
+              const hp = applyHeadTransform(x0, y0, liveHeadPivot, 1.0 + 0.06 * Math.min(1, v / 0.35));
+              const isL = p.id === 'hair_side_L';
+              const chain = isL ? physics.hairSideL : physics.hairSideR;
+              const rootLock = Math.max(0, (v - 0.08) / 0.92);
               const linkIdx = v < 0.35 ? 0 : (v < 0.7 ? 1 : 2);
-              const curlWave = Math.sin(v * Math.PI * 1.8 - t * 3.1 + (p.id === 'hair_side_L' ? 0.6 : 0)) * 5.0 * v * ps;
-              x = hp[0] + physics.hairSide.linkOffset(linkIdx) * v * ps + curlWave;
-              y = hp[1] + Math.sin(t * 2.5 + v * 2.0) * 2.0 * v * ps;
+              const curlWave = Math.sin(v * Math.PI * 1.6 - t * 2.2 + (isL ? 0.6 : 0)) * 1.8 * rootLock * rootLock * ps;
+              x = hp[0] + chain.linkOffset(linkIdx) * rootLock * ps + curlWave;
+              y = hp[1] + Math.sin(t * 2.0 + v * 1.8) * 1.0 * rootLock * ps;
             }} else if (p.id === 'hair_bangs') {{
               const hp = applyHeadTransform(x0, y0, liveHeadPivot, 1.15);
               const fIdx = v < 0.35 ? 0 : (v < 0.7 ? 1 : 2);
               const linkOff = physics.hairFront.linkOffset(fIdx);
-              const rootLock = Math.max(0, (v - 0.12) / 0.88), w2 = rootLock * rootLock;
+              const rootLock = Math.max(0, (v - 0.14) / 0.86), w2 = rootLock * rootLock;
               const isOuter = (u < 0.28 || u > 0.72) ? 1.0 : 0.0;
-              const strandSway = Math.sin(v * Math.PI * 2.2 - t * 3.4 + (u > 0.5 ? 0.7 : 0)) * 5.2 * w2 * isOuter * ps;
-              const bangFlutter = Math.sin(u * Math.PI * 4.5 + t * 3.6) * 3.6 * w2 * (1 - isOuter * 0.4) * ps;
-              const airLiftY = Math.cos(t * 3.0 + u * 4.0 + v * 2.0) * 2.1 * rootLock * ps - Math.abs(linkOff) * 0.08 * w2 * ps;
+              const strandSway = Math.sin(v * Math.PI * 2.0 - t * 2.4 + (u > 0.5 ? 0.7 : 0)) * 1.8 * w2 * isOuter * ps;
+              const bangFlutter = Math.sin(u * Math.PI * 3.5 + t * 2.6) * 1.1 * w2 * (1 - isOuter * 0.4) * ps;
+              const airLiftY = Math.cos(t * 2.2 + u * 3.5 + v * 2.0) * 0.9 * rootLock * ps - Math.abs(linkOff) * 0.05 * w2 * ps;
               x = hp[0] + linkOff * w2 * ps + bangFlutter + strandSway;
               y = hp[1] + airLiftY;
             }} else if (p.id === 'ahoge') {{
               const hp = applyHeadTransform(x0, y0, liveHeadPivot, 1.05);
               const tip = 1 - v;
               const ahogeOff = (tip < 0.5 ? physics.ahoge.linkOffset(0) : physics.ahoge.linkOffset(1)) * tip * ps;
-              x = hp[0] + ahogeOff + Math.sin(t * 2.9) * 3.2 * tip * tip * ps;
-              y = hp[1] + Math.sin(t * 3.8) * 2.6 * tip * ps - Math.abs(ahogeOff) * 0.22;
+              x = hp[0] + ahogeOff + Math.sin(t * 2.4) * 2.0 * tip * tip * ps;
+              y = hp[1] + Math.sin(t * 3.0) * 1.5 * tip * ps - Math.abs(ahogeOff) * 0.18;
             }} else if (p.id === 'hair_rose_bow_L') {{
               const hp = applyHeadTransform(x0, y0, liveHeadPivot, 1.08);
-              x = hp[0] + physics.ribbon.linkOffset(0) * 0.45 * v * ps;
-              y = hp[1] + Math.sin(t * 2.4) * 1.2 * v * ps;
+              const rootLock = Math.max(0, (v - 0.08) / 0.92);
+              x = hp[0] + physics.hairSideL.linkOffset(0) * rootLock * 0.85 * ps;
+              y = hp[1] + Math.sin(t * 2.0 + v * 1.8) * 0.9 * rootLock * ps;
             }} else if (p.id === 'crown') {{
               const hp = applyHeadTransform(x0, y0, liveHeadPivot, 0.96);
-              x = hp[0] + physics.hornEar.offset * (1 - v) * 0.25 * ps;
+              x = hp[0];
               y = hp[1];
             }} else if (p.id === 'horn_R' || p.id === 'horn_L') {{
-              const hp = applyHeadTransform(x0, y0, liveHeadPivot, 0.92);
-              x = hp[0] + physics.hornEar.offset * (1 - v) * 0.4 * ps; y = hp[1];
+              const pivX = p.bounds.x + p.bounds.w * p.pivot[0];
+              const pivY = p.bounds.y + p.bounds.h * p.pivot[1];
+              const hAng = physics.hornEar.offset * 0.004 * ps;
+              const dx = x0 - pivX, dy = y0 - pivY;
+              const rx = pivX + dx * Math.cos(hAng) - dy * Math.sin(hAng);
+              const ry = pivY + dx * Math.sin(hAng) + dy * Math.cos(hAng);
+              const hp = applyHeadTransform(rx, ry, liveHeadPivot, 0.92);
+              x = hp[0]; y = hp[1];
+            }} else if (p.id === 'cat_ear_R' || p.id === 'cat_ear_L') {{
+              const isL = p.id === 'cat_ear_L';
+              const pivX = p.bounds.x + p.bounds.w * p.pivot[0];
+              const pivY = p.bounds.y + p.bounds.h * p.pivot[1];
+              const dx = x0 - pivX, dy = y0 - pivY;
+              // Lively periodic cat-ear twitch + reactive head-motion bounce
+              const waveA = Math.sin(t * 1.35 + (isL ? 0.45 : 0));
+              const waveB = Math.sin(t * 6.4 + (isL ? 0.6 : 0));
+              const twitchPulse = Math.pow(Math.max(0, waveA * waveB), 2) * (isL ? 1 : -1) * 0.16;
+              const idleWiggle = Math.sin(t * 2.2 + (isL ? 0.8 : 0)) * 0.032 * (isL ? 1 : -1);
+              const earAng = (twitchPulse + idleWiggle + physics.hornEar.offset * 0.011 * (isL ? 1 : -1)) * ps;
+              const ca = Math.cos(earAng), sa = Math.sin(earAng);
+              const rx = pivX + dx * ca - dy * sa;
+              const ry = pivY + dx * sa + dy * ca;
+              const hp = applyHeadTransform(rx, ry, liveHeadPivot, 0.96);
+              x = hp[0]; y = hp[1];
+            }} else if (p.id === 'hair_bow_R' || p.id === 'hair_bow_L') {{
+              const hp = applyHeadTransform(x0, y0, liveHeadPivot, 1.08);
+              x = hp[0] + physics.ribbon.linkOffset(0) * 0.35 * v * ps;
+              y = hp[1] + Math.sin(t * 2.2 + (p.id === 'hair_bow_L' ? 0.5 : 0)) * 0.9 * v * ps;
             }} else if (p.id === 'ear_R' || p.id === 'ear_L') {{
-              const hp = applyHeadTransform(x0, y0, liveHeadPivot, 0.55, 0.90);
-              const tipW = p.id === 'ear_R' ? (1 - u) : u;
-              const dangle = v > 0.45 ? (v - 0.45) / 0.55 : 0;
-              x = hp[0] + physics.ribbon.linkOffset(0) * 0.25 * dangle * ps;
-              y = hp[1] + physics.hornEar.offset * tipW * 0.35 * ps;
+              if (currentCharId === 'silver_crown') {{
+                const hp = applyHeadTransform(x0, y0, liveHeadPivot, 0.55, 0.90);
+                const dangle = v > 0.48 ? Math.pow((v - 0.48) / 0.52, 1.3) : 0;
+                x = hp[0] + physics.ribbon.linkOffset(0) * 0.42 * dangle * ps;
+                y = hp[1];
+              }} else {{
+                const hp = applyHeadTransform(x0, y0, liveHeadPivot, 0.55, 0.90);
+                const tipW = p.id === 'ear_R' ? (1 - u) : u;
+                x = hp[0] + physics.hornEar.offset * tipW * 0.18 * ps;
+                y = hp[1] + physics.hornEar.offset * tipW * 0.35 * ps;
+              }}
             }} else if (p.id === 'face_base') {{
               const [cx, cy] = evalBezierSurface(u, v, cpCheek);
               const hp = applyHeadTransform(x0 + cx, y0 + cy, liveHeadPivot, 1.0);
@@ -1180,39 +1258,56 @@ for char_key in targets:
               const hp = applyHeadTransform(x0, y0, liveHeadPivot, 1.24);
               x = hp[0]; y = hp[1];
             }} else if (p.id.startsWith('eye_')) {{
-              const hp = applyHeadTransform(x0, y0, liveHeadPivot, 1.04);
-              x = hp[0]; y = hp[1];
-              const hpMid = applyHeadTransform(x0, p.bounds.y + p.bounds.h * 0.5, liveHeadPivot, 1.04);
+              const isREye = p.id.startsWith('eye_R_');
+              const scl = isREye ? partMap.eye_R_sclera : partMap.eye_L_sclera;
+              const eyeCx0 = scl ? (scl.bounds.x + scl.bounds.w * 0.5) : (p.bounds.x + p.bounds.w * 0.5);
+              const eyeCy0 = scl ? (scl.bounds.y + scl.bounds.h * 0.5) : (p.bounds.y + p.bounds.h * 0.5);
+              const eyeScale = 0.88;
+              const sx0 = eyeCx0 + (x0 - eyeCx0) * eyeScale;
+              const sy0 = eyeCy0 + (y0 - eyeCy0) * eyeScale;
+              const hp = applyHeadTransform(sx0, sy0, liveHeadPivot, 1.04);
+              const socketGx = state.GazeX * 1.8;
+              const socketGy = state.GazeY * 1.3;
+              x = hp[0] + socketGx;
+              y = hp[1] + socketGy;
+              const hpMid = applyHeadTransform(sx0, eyeCy0, liveHeadPivot, 1.04);
+              const midY = hpMid[1] + socketGy;
               if (p.id.endsWith('_iris')) {{
-                x += state.GazeX * 5.2 + physics.eyeJellyX.offset * 0.25 * ps;
-                y += state.GazeY * 4.0 + physics.eyeJellyY.offset * 0.25 * ps;
-              }} else if (p.id.includes('_highlight_')) {{
-                x += state.GazeX * 4.4 + physics.eyeJellyX.offset * ps;
-                y += state.GazeY * 3.4 + physics.eyeJellyY.offset * ps;
+                const irisGx = Math.max(-2.8, Math.min(2.8, state.GazeX * 2.2 + physics.eyeJellyX.offset * 0.18 * ps));
+                const irisGy = Math.max(-1.8, Math.min(1.8, state.GazeY * 1.5 + physics.eyeJellyY.offset * 0.18 * ps)) * Math.min(1.0, state.EyeOpen);
+                const hpC = applyHeadTransform(eyeCx0, eyeCy0, liveHeadPivot, 1.04);
+                x = (hpC[0] + socketGx) + (x - (hpC[0] + socketGx)) * 0.92 + irisGx;
+                y = (hpC[1] + socketGy) + (y - (hpC[1] + socketGy)) * 0.92 + irisGy;
+              }} else if (p.id.includes('_highlight_') || p.id.endsWith('_starry')) {{
+                const irisGx = Math.max(-2.8, Math.min(2.8, state.GazeX * 2.0 + physics.eyeJellyX.offset * 0.45 * ps));
+                const irisGy = Math.max(-1.8, Math.min(1.8, state.GazeY * 1.4 + physics.eyeJellyY.offset * 0.45 * ps)) * Math.min(1.0, state.EyeOpen);
+                x += irisGx;
+                y += irisGy;
               }} else if (p.id.endsWith('_sclera')) {{
-                y = hpMid[1] + (y - hpMid[1]) * Math.max(0.08, state.EyeOpen);
-                if (v > 0.6) y -= state.EyeSmile * 4.2;
+                y = midY + (y - midY) * Math.max(0.08, state.EyeOpen);
+                if (v > 0.6) y -= state.EyeSmile * 3.8;
               }} else if (p.id.endsWith('_lashes_lower')) {{
-                y -= state.EyeSmile * 4.2 + (1 - state.EyeOpen) * 3.0;
+                y -= state.EyeSmile * 3.8 + (1 - state.EyeOpen) * 2.8;
               }} else if (p.id.endsWith('_lashes_upper')) {{
-                const outerT = p.id.includes('_R_') ? (1 - u) : u;
-                const drop = (1 - state.EyeOpen) * 14.0;
-                const arch = evalBezier1D(u, 0, -state.EyeSmile * 3.5, -state.EyeSmile * 3.5, 0);
-                y += drop + arch + physics.lashWiggle.offset * outerT * ps;
+                const outerT = isREye ? (1 - u) : u;
+                const drop = (1 - state.EyeOpen) * 12.0;
+                const arch = evalBezier1D(u, 0, -state.EyeSmile * 3.2, -state.EyeSmile * 3.2, 0);
+                y += drop + arch + physics.lashWiggle.offset * 0.6 * outerT * ps;
               }} else if (p.id.endsWith('_crease')) {{
-                y += (1 - state.EyeOpen) * 10.0;
+                y += (1 - state.EyeOpen) * 8.5;
               }}
             }} else if (p.id.startsWith('mouth_')) {{
-              const hp = applyHeadTransform(x0, y0, liveHeadPivot, 1.08);
+              const hp = applyHeadTransform(x0, y0, liveHeadPivot, 1.06);
               x = hp[0]; y = hp[1];
               const effMouth = Math.max(state.MouthOpen, state.voiceMouthOverride);
-              if (p.id === 'mouth_lip_open' || p.id === 'mouth_cavity') {{
-                const openY = 0.25 + effMouth * 0.85;
-                const midY = applyHeadTransform(x0, p.bounds.y + p.bounds.h * 0.35, liveHeadPivot, 1.08)[1];
+              if (p.id === 'mouth_lip_open' || p.id === 'mouth_cavity' || p.id === 'mouth_tongue' || p.id === 'mouth_teeth') {{
+                const openY = 0.40 + effMouth * 0.68;
+                const cav = partMap.mouth_cavity || p;
+                const midY = applyHeadTransform(x0, cav.bounds.y + cav.bounds.h * 0.42, liveHeadPivot, 1.06)[1];
                 y = midY + (y - midY) * openY;
-                x += (u - 0.5) * state.MouthForm * 5.0;
+                x += (u - 0.5) * state.MouthForm * 4.2;
               }} else if (p.id === 'mouth_closed') {{
-                y += (u - 0.5) * (u - 0.5) * -10.0 * state.MouthForm;
+                y += (u - 0.5) * (u - 0.5) * -8.0 * state.MouthForm;
               }}
             }} else if (p.id.startsWith('brow_')) {{
               const hp = applyHeadTransform(x0, y0, liveHeadPivot, 1.05);
@@ -1259,9 +1354,9 @@ for char_key in targets:
       const effMouth = Math.max(state.MouthOpen, state.voiceMouthOverride);
       const eyeOpenFade = Math.max(0, Math.min(1, (state.EyeOpen - 0.15) / 0.25)) * alphaMul;
       const eyeClosedFade = Math.max(0, Math.min(1, (0.25 - state.EyeOpen) / 0.15)) * alphaMul;
-      const mouthOpenFade = Math.max(0, Math.min(1, effMouth / 0.15)) * alphaMul;
+      const mouthOpenFade = Math.max(0, Math.min(1, (effMouth - 0.04) / 0.14)) * alphaMul;
       const isPout = state.MouthForm < -0.35 && effMouth > 0.08 && effMouth < 0.55;
-      const mouthClosedFade = (1 - Math.max(0, Math.min(1, effMouth / 0.15))) * alphaMul;
+      const mouthClosedFade = (1 - Math.max(0, Math.min(1, effMouth / 0.10))) * alphaMul;
 
       const OUTFIT_TINTS = {{
         classic: null,
@@ -1349,11 +1444,11 @@ for char_key in targets:
         if (p.id === 'mouth_closed') {{ drawPart(p, mouthClosedFade, 0); continue; }}
 
         if (p.id === 'skirt_front' && !state.showSkirtFront) continue;
-        if ((p.id === 'neck_bow_bell' || p.id === 'neck_choker_pendant') && !state.showNeckBow) continue;
+        if ((p.id === 'neck_bow_bell' || p.id === 'neck_choker_pendant' || p.id === 'neck_choker') && !state.showNeckBow) continue;
         if (p.id === 'back_bow' && !state.showBackBow) continue;
-        if ((p.id === 'horn_R' || p.id === 'horn_L' || p.id === 'crown' || p.id === 'hair_rose_bow_L') && !state.showHorns) continue;
+        if ((p.id === 'horn_R' || p.id === 'horn_L' || p.id === 'crown' || p.id === 'hair_rose_bow_L' || p.id === 'cat_ear_R' || p.id === 'cat_ear_L' || p.id === 'hair_bow_R' || p.id === 'hair_bow_L') && !state.showHorns) continue;
 
-        const isCloth = ['bodice', 'skirt_front', 'skirt_back', 'arm_R', 'arm_L', 'back_bow', 'neck_bow_bell', 'neck_choker_pendant', 'hair_rose_bow_L'].includes(p.id);
+        const isCloth = ['bodice', 'skirt_front', 'skirt_back', 'arm_R', 'arm_L', 'back_bow', 'neck_bow_bell', 'neck_choker_pendant', 'neck_choker', 'hair_rose_bow_L', 'hair_bow_R', 'hair_bow_L'].includes(p.id);
         const isHair = ['back_hair', 'hair_side_R', 'hair_side_L', 'hair_bangs', 'ahoge'].includes(p.id);
         if (partnerMode === 'silver') {{
           if (isHair) {{ drawPart(p, alphaMul, 2, [0.85, 0.88, 0.98]); continue; }}
@@ -1592,7 +1687,7 @@ for char_key in targets:
     document.getElementById('btnSnapshot').addEventListener('click', () => {{
       renderFrame();
       const a = document.createElement('a');
-      a.download = 'pink_demon_snapshot.png';
+      a.download = `${{currentCharId}}_snapshot.png`;
       a.href = canvas.toDataURL('image/png');
       a.click();
       showToast(state.lang === 'zh' ? '已保存角色高清快照 PNG' : 'Saved PNG snapshot');
@@ -1657,7 +1752,7 @@ for char_key in targets:
         const cid = btn.getAttribute('data-char');
         switchCharacter(cid);
         document.getElementById('charModal').classList.remove('open');
-        showToast(cid === 'silver_crown' ? '已切换角色: Silver Crown' : '已切换角色: Pink Demon');
+        const names = {{ silver_crown: 'Silver Crown', pink_demon: 'Pink Demon', blue_rose: 'Blue Rose Cafe' }}; showToast('已切换角色: ' + (names[cid] || cid));
       }});
     }});
 
